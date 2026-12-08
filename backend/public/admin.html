@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKMODZ VPN Admin</title>
+<style>
+:root{--bg:#050505;--gold:#FFD700;--gold2:#C99A28;--t:#f5f0dc}
+body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,sans-serif;padding:16px;max-width:900px;margin:auto}
+h1{color:var(--gold);letter-spacing:3px}input,select,button{background:#111;color:var(--t);border:1px solid var(--gold2);border-radius:8px;padding:8px;margin:3px;font-size:14px}
+button{cursor:pointer;color:var(--gold)}.card{border:1px solid var(--gold2);border-radius:14px;padding:12px;margin:10px 0;background:#0e0e0e}
+.row{display:flex;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:180px}.err{color:#ff6b6b}.muted{color:#b9b2a0;font-size:12px}
+</style></head>
+<body>
+<h1>MKMODZ VPN · ADMIN</h1>
+<div id="login" class="card">
+  <input id="u" placeholder="Username" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn">Sign in</button> <span id="lerr" class="err"></span>
+</div>
+<div id="panel" hidden>
+  <div class="card"><b>Add / edit server</b>
+    <div class="row">
+      <input id="f_name" placeholder="Server name"><input id="f_country" placeholder="Country"><input id="f_cc" placeholder="CC (DE)" size="4">
+      <input id="f_city" placeholder="City"><input id="f_host" placeholder="IP / hostname"><input id="f_port" placeholder="Port" value="51820" size="6">
+      <input class="grow" id="f_pub" placeholder="Server WireGuard public key (44 chars)"><input id="f_dns" placeholder="DNS (1.1.1.1)">
+      <input id="f_addr" placeholder="Client address (10.8.0.2/32)"><input id="f_hp" placeholder="Health TCP port" value="22" size="6">
+      <select id="f_status"><option>online</option><option>maintenance</option><option>offline</option></select>
+      <label><input type="checkbox" id="f_en" checked> enabled</label>
+    </div>
+    <button id="saveBtn">Save</button><button id="clearBtn">Clear</button><span id="serr" class="err"></span>
+  </div>
+  <div id="list"></div>
+  <button id="logout">Sign out</button>
+</div>
+<script src="admin.js"></script>
+</body></html>
